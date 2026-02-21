@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Swiggy Style Food Navbar</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f9f9f9; }
+
+        .swiggy-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+            padding: 0 50px;
+            height: 80px;
+            box-shadow: 0 15px 40px -20px rgba(40,44,63,.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Left Side: Logo & Location */
+        .nav-left { display: flex; align-items: center; gap: 30px; }
+
+        .logo { font-size: 24px; font-weight: 900; color: #fc8019; text-decoration: none; letter-spacing: -1px; }
+
+        .location-container { position: relative; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 14px; }
+        .location-type { font-weight: 700; color: #3d4152; border-bottom: 2px solid #3d4152; padding-bottom: 2px; }
+        .location-text { color: #686b78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+        .location-arrow { color: #fc8019; font-weight: bold; }
+
+        /* Location Dropdown */
+        .location-dropdown {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            background: white;
+            width: 300px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            border-top: 2px solid #fc8019;
+            display: none;
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .location-container:hover .location-dropdown { display: flex; }
+        .loc-option { display: flex; gap: 10px; align-items: center; color: #555; }
+        .loc-option:hover { color: #fc8019; }
+
+        /* Right Side: Navigation Links */
+        .nav-right { display: flex; align-items: center; gap: 40px; list-style: none; margin: 0; padding: 0; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #3d4152;
+            font-size: 16px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .nav-item:hover { color: #fc8019; }
+
+        .cart-count { font-weight: bold; color: #fc8019; }
+    </style>
+</head>
+<body>
+
+<nav class="swiggy-nav">
+    <div class="nav-left">
+        <a href="#" class="logo">SWIGGY</a>
+        
+        <div class="location-container">
+            <span class="location-type">Other</span>
+            <span class="location-text">Proddatur, Andhra Pradesh...</span>
+            <span class="location-arrow">▼</span>
+
+            <div class="location-dropdown">
+                <div class="loc-option"><strong>Get current location</strong></div>
+                <div class="loc-option">Proddatur Main Road</div>
+                <div class="loc-option">Home (Saved)</div>
+            </div>
+        </div>
+    </div>
+
+    <ul class="nav-right">
+        <li><a href="#" class="nav-item">Search</a></li>
+        <li><a href="#" class="nav-item">Offers <span style="color: #ffa700; font-size: 12px;">NEW</span></a></li>
+        <li><a href="#" class="nav-item">Sign In</a></li>
+        <li><a href="#" class="nav-item cart-item">Cart <span class="cart-count">2</span></a></li>
+    </ul>
+</nav>
+
+</body>
+</html>
